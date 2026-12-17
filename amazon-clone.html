@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Amazon clone - HTML and CSS practice project">
+  <title>Amazon.com: Online Shopping (Clone)</title>
+  <style>
+    /* ===== Reset & base ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      color: #0f1111;
+      background-color: #eaeded;
+      line-height: 1.4;
+    }
+
+    a {
+      color: #007185;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #c7511f;
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ===== Top header ===== */
+    .header {
+      background-color: #131921;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      position: relative;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      padding: 6px 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+    }
+
+    .logo span {
+      color: #ffffff;
+    }
+
+    /* curved orange smile under the "amazon" text */
+    .logo::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 16px;
+      bottom: 5px;
+      height: 6px;
+      border-bottom: 2px solid #febd69;
+      border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    }
+
+    .logo:hover {
+      border-color: #ffffff;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .search {
+      display: flex;
+      flex: 1;
+      max-width: 700px;
+      height: 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 0 16px;
+    }
+
+    .search select {
+      background-color: #f3f3f3;
+      border: none;
+      border-right: 1px solid #cdcdcd;
+      padding: 0 6px;
+      color: #555;
+      font-size: 12px;
+      width: 90px;
+      border-radius: 6px 0 0 6px;
+    }
+
+    .search input {
+      flex: 1;
+      border: none;
+      padding: 0 10px;
+      font-size: 15px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .search button {
+      background: linear-gradient(to bottom, #f3d48f, #febd69);
+      border: 1px solid #a88734;
+      border-left: none;
+      width: 46px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .search button:hover {
+      background: linear-gradient(to bottom, #f5c96a, #f3a847);
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .header-links div {
+      padding: 6px 8px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      cursor: pointer;
+      line-height: 1.15;
+    }
+
+    .header-links div:hover {
+      border-color: #ffffff;
+    }
+
+    .header-links small {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .header-links .small-label {
+      display: block;
+      font-size: 11px;
+      font-weight: normal;
+      color: #cccccc;
+    }
+
+    .cart {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    .cart .count {
+      color: #f08804;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: -2px;
+    }
+
+    /* ===== Secondary navigation ===== */
+    .subnav {
+      background-color: #232f3e;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      font-size: 13px;
+      height: 39px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;          /* Firefox: hide scrollbar */
+    }
+
+    .subnav::-webkit-scrollbar {
+      display: none;                  /* Chrome/Edge/Safari: hide scrollbar */
+    }
+
+    .subnav a {
+      color: #ffffff;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+    }
+
+    .subnav a:hover {
+      border-color: #ffffff;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .subnav .all {
+      font-weight: bold;
+    }
+
+    /* ===== Hero banner ===== */
+    .hero {
+      position: relative;
+      height: 340px;
+      background: linear-gradient(to bottom, #137cbd 0%, #eaeded 100%);
+      margin-bottom: -140px;
+      overflow: hidden;
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 40px;
+      left: 60px;
+      color: #ffffff;
+      max-width: 480px;
+    }
+
+    .hero-text h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+      text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-text p {
+      font-size: 18px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, rgba(234, 237, 237, 0), #eaeded);
+    }
+
+    /* ===== Main content cards ===== */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 0 16px 20px;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      flex: 1 1 230px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 380px;
+      border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h2 {
+      font-size: 21px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .tile {
+      flex: 1 1 45%;
+      min-width: 100px;
+      display: flex;
+      flex-direction: column;
+      font-size: 12px;
+    }
+
+    .tile-img {
+      height: 100px;
+      border-radius: 3px;
+      margin-bottom: 5px;
+      transition: transform 0.3s ease;
+    }
+
+    .tile:hover .tile-img {
+      transform: scale(1.05);
+    }
+
+    .tile-label {
+      color: #0f1111;
+    }
+
+    .card-link {
+      margin-top: 14px;
+      font-size: 13px;
+      display: block;
+    }
+
+    .blue-bg { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .orange-bg { background: linear-gradient(135deg, #f7971e, #ffd200); }
+    .green-bg { background: linear-gradient(135deg, #43cea2, #185a9d); }
+    .pink-bg { background: linear-gradient(135deg, #f953c6, #b91d73); }
+    .purple-bg { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+    .teal-bg { background: linear-gradient(135deg, #0ba360, #3cba92); }
+    .red-bg { background: linear-gradient(135deg, #ff9a9e, #fecfef); }
+    .grey-bg { background: linear-gradient(135deg, #bdc3c7, #2c3e50); }
+
+    /* ===== Product section ===== */
+    .section-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 30px 0 14px;
+    }
+
+    /* horizontal scrolling product row */
+    .products {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 6px 4px 16px;
+      scroll-behavior: smooth;
+      scrollbar-width: none;          /* Firefox: hide scrollbar */
+    }
+
+    .products::-webkit-scrollbar {
+      display: none;                  /* Chrome/Edge/Safari: hide scrollbar */
+    }
+
+    .product {
+      background-color: #ffffff;
+      flex: 0 0 220px;
+      max-width: 220px;
+      padding: 14px;
+      border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .product:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .product-img {
+      height: 160px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+
+    .product h3 {
+      font-size: 15px;
+      font-weight: normal;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .stars {
+      color: #ffa41c;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .stars span {
+      color: #007185;
+      font-size: 12px;
+    }
+
+    .price {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .price sup {
+      font-size: 12px;
+      vertical-align: top;
+    }
+
+    .prime {
+      color: #00a8e1;
+      font-weight: bold;
+      font-size: 12px;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 7px 0;
+      text-align: center;
+      border: 1px solid #fcd200;
+      border-radius: 20px;
+      background: linear-gradient(to bottom, #fff785, #ffc500);
+      color: #0f1111;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+      text-decoration: none;
+      color: #0f1111;
+    }
+
+    .btn:active {
+      background: #f0c14b;
+      transform: translateY(1px);
+    }
+
+    /* ===== Footer ===== */
+    .back-top {
+      background-color: #37475a;
+      color: #ffffff;
+      text-align: center;
+      padding: 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .back-top:hover {
+      background-color: #485769;
+    }
+
+    .footer {
+      background-color: #232f3e;
+      color: #ddd;
+      padding: 30px 16px 20px;
+    }
+
+    .footer-cols {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto 24px;
+    }
+
+    .footer-col {
+      min-width: 150px;
+    }
+
+    .footer-col h4 {
+      color: #ffffff;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: #cccccc;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .footer-col a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      background-color: #131a22;
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 12px;
+      color: #999;
+      margin: 0 -16px -20px;
+    }
+
+    .footer-bottom .logo {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    /* ===== Responsive design ===== */
+    @media (max-width: 900px) {
+      .hero-text {
+        left: 24px;
+        right: 24px;
+      }
+
+      .hero-text h1 {
+        font-size: 32px;
+      }
+
+      .header-links {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        justify-content: center;
+      }
+
+      .search {
+        order: 3;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+      }
+
+      .header-links {
+        width: 100%;
+        justify-content: space-around;
+      }
+
+      .hero {
+        height: 260px;
+        margin-bottom: -110px;
+      }
+
+      .hero-text h1 {
+        font-size: 24px;
+      }
+
+      .hero-text p {
+        font-size: 15px;
+      }
+
+      .card {
+        flex-basis: 100%;
+      }
+
+      .product {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top header -->
+  <header class="header">
+    <a href="#" class="logo">amazon<span>.in</span></a>
+
+    <form class="search" action="#" onsubmit="return false;">
+      <select aria-label="Search category">
+        <option>All</option>
+        <option>Books</option>
+        <option>Electronics</option>
+        <option>Clothing</option>
+      </select>
+      <input type="text" placeholder="Search Amazon.in" aria-label="Search">
+      <button type="submit" aria-label="Search">&#128269;</button>
+    </form>
+
+    <nav class="header-links">
+      <a href="signin.html" class="account"><span class="small-label">Hello, sign in</span><small>Account &amp; Lists</small></a>
+      <div><span class="small-label">Returns</span><small>&amp; Orders</small></div>
+      <div class="cart"><span>&#128722;</span><span class="count">0</span><small>Cart</small></div>
+    </nav>
+  </header>
+
+  <!-- Secondary navigation -->
+  <nav class="subnav">
+    <a href="#" class="all">&#9776; All</a>
+    <a href="#">Today's Deals</a>
+    <a href="#">Customer Service</a>
+    <a href="#">Registry</a>
+    <a href="#">Gift Cards</a>
+    <a href="#">Sell</a>
+    <a href="#">Electronics</a>
+    <a href="#">Books</a>
+    <a href="#">Home</a>
+    <a href="#">Fashion</a>
+  </nav>
+
+  <!-- Hero banner -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Shop the big deals</h1>
+      <p>Save on electronics, home essentials and more this season.</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Category cards -->
+    <section class="cards">
+
+      <div class="card">
+        <h2>Revamp your home in style</h2>
+        <div class="card-grid">
+          <div class="tile">
+           <img src="https://m.media-amazon.com/images/I/91f+Y7dx34L._AC_SX416_CB1169409_QL70_.jpg" alt="1">
+            <span class="tile-label">Cushion covers</span>
+          </div>
+          <div class="tile">
+            <img src="https://m.media-amazon.com/images/I/61qrZMBGS-L._AC_SX416_CB1169409_QL70_.jpg" alt="2">
+            <span class="tile-label">Figurines</span>
+          </div>
+          <div class="tile">
+            <img src="https://m.media-amazon.com/images/I/71pOJq2T8pL._AC_SX416_CB1169409_QL70_.jpg" alt="3">
+            <span class="tile-label">Home storage</span>
+          </div>
+          <div class="tile">
+            <img src="https://m.media-amazon.com/images/I/81laGTrYX8L._AC_UL480_FMwebp_QL65_.jpg" alt="4">
+            <span class="tile-label">Lighting</span>
+          </div>
+        </div>
+        <a href="#" class="card-link">Explore more</a>
+      </div>
+
+      <div class="card">
+        <h2>Up to 40% off | Fashion</h2>
+        <div class="card-grid">
+          <div class="tile">
+            <img src="https://m.media-amazon.com/images/I/61qMMGkDHfL._AC_UL480_FMwebp_QL65_.jpg" alt="5">
+            <span class="tile-label">Men's shirts</span>
+          </div>
+          <div class="tile">
+            <img src="https://thumbs.dreamstime.com/b/women-s-fashion-clothes-white-background-flat-lay-top-view-elegant-dress-party-153295379.jpg" alt="6">
+            <span class="tile-label">Women's dresses</span>
+          </div>
+          <div class="tile">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG9NRUQw9_cMMlj-M-sYJPv4kukDnkWjYEein4cwjHDg&s" alt="7">
+            <span class="tile-label">Footwear</span>
+          </div>
+          <div class="tile">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUP2LZaQN5Yj_Owq9pAvRdhGaUYr27LvXGUUHy_gOh_g&s=10" alt="8">
+            <span class="tile-label">Watches</span>
+          </div>
+        </div>
+        <a href="#" class="card-link">See all deals</a>
+      </div>
+
+      <div class="card">
+        <h2>Electronics essentials</h2>
+        <div class="card-grid">
+          <div class="tile">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmZzgV7iCqDoShrea5vj4Qk0eB13Xa5jYDS2FzJOWF5Q&s=10" alt="9">
+            <span class="tile-label">Headphones</span>
+          </div>
+          <div class="tile">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_s4tI5u6DQCfft7tu7oudJl69mY2-_TYDVfjJODSaTg&s=10" alt="10">
+            <span class="tile-label">Smartphones</span>
+          </div>
+          <div class="tile">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrJPA9qFTJvzwLD09ocGjquCcVfGFHJ6-7tR5gsPozcQ&s=10" alt="11">
+            <span class="tile-label">Laptops</span>
+          </div>
+          <div class="tile">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZj42js4zaErOkuxj4ygJvf1qZZPMu0d8mtVpKb1Ibm6fAQtXbSMHHC8Eu&s=10" alt="12">
+            <span class="tile-label">Smart watches</span>
+          </div>
+        </div>
+        <a href="#" class="card-link">Shop electronics</a>
+      </div>
+
+      <div class="card">
+        <h2>Sign in for the best experience</h2>
+        <a href="signin.html" class="btn" style="margin-top: 10px;">Sign in securely</a>
+        <p style="margin-top: 12px; font-size: 12px;">New customer? <a href="signup.html">Start here.</a></p>
+        <div class="card-grid" style="margin-top: 16px;">
+          <div class="tile">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBfwhcjCHPd_q-kMQeEuh75ltJ9REBMMI7pvTEcUjnzpHN8-DICqkzgRs&s=10" alt="13">
+            <span class="tile-label">Your orders</span>
+          </div>
+          <div class="tile">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQLWuR69RCES0BWQRXqhsbHJG2ZLF6Dr96e9T1FX5wkgs_N_7mIR9bAgCdHBuFAwX5Pd5TheUXaXcXFGWd9jDaf4QnN_ADdxHxjNFGDbefGDbY-QFSc1pvh0g" alt="13">
+            <span class="tile-label">Your lists</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Product listing -->
+    <h2 class="section-title">Best sellers</h2>
+    <section class="products">
+
+      <div class="product">
+        <img src="data:image/jpeg;base64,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" alt="14">
+        <h3>Wireless Over-Ear Headphones with Noise Cancelling</h3>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>4,215</span></div>
+        <div class="price"><sup>&#8377;</sup>2,499</div>
+        <div class="prime">prime</div>
+        <a href="#" class="btn">Add to Cart</a>
+      </div>
+
+      <div class="product">
+        <img src="https://m.media-amazon.com/images/I/61Fe+1-71-L._AC_UY327_FMwebp_QL65_.jpg" alt="15">
+        <h3>Smart Fitness Watch with Heart Rate Monitor</h3>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>10,980</span></div>
+        <div class="price"><sup>&#8377;</sup>1,799</div>
+        <div class="prime">prime</div>
+        <a href="#" class="btn">Add to Cart</a>
+      </div>
+
+      <div class="product">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5h7QJ9GXZIhrvLhQOP1oiHUU9_jH2qFpWwp2CE3pK-w&s" alt="16">
+        <h3>Stainless Steel Insulated Water Bottle, 1 Litre</h3>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>2,340</span></div>
+        <div class="price"><sup>&#8377;</sup>599</div>
+        <div class="prime">prime</div>
+        <a href="#" class="btn">Add to Cart</a>
+      </div>
+
+      <div class="product">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkh3eIIhFJG5Zn8q7la1zCD5TyM9267QoEjxkmk5CGZg&s" alt="17">
+        <h3>Cotton Casual Shirt for Men, Slim Fit</h3>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>7,612</span></div>
+        <div class="price"><sup>&#8377;</sup>849</div>
+        <div class="prime">prime</div>
+        <a href="#" class="btn">Add to Cart</a>
+      </div>
+
+      <div class="product">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUM4x2KErfIai1EfsqcAK09RSCENTZyzI9icNuSyVjmg&s=10" alt="18">
+        <h3>Ergonomic Office Chair with Lumbar Support</h3>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>3,101</span></div>
+        <div class="price"><sup>&#8377;</sup>6,999</div>
+        <div class="prime">prime</div>
+        <a href="#" class="btn">Add to Cart</a>
+      </div>
+
+      <div class="product">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRviQbfASGt-UQ0hEZfqvNV3Zi2_GeVFoIHV9o0OOwcOA&s=10" alt="19">
+        <h3>Decorative LED Table Lamp for Bedroom</h3>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>1,457</span></div>
+        <div class="price"><sup>&#8377;</sup>1,199</div>
+        <div class="prime">prime</div>
+        <a href="#" class="btn">Add to Cart</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <div class="back-top">Back to top</div>
+
+  <footer class="footer">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Get to Know Us</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press Releases</a>
+      </div>
+      <div class="footer-col">
+        <h4>Make Money with Us</h4>
+        <a href="#">Sell products</a>
+        <a href="#">Become an Affiliate</a>
+        <a href="#">Advertise</a>
+      </div>
+      <div class="footer-col">
+        <h4>Payment Products</h4>
+        <a href="#">Credit cards</a>
+        <a href="#">Gift cards</a>
+        <a href="#">Shop with Points</a>
+      </div>
+      <div class="footer-col">
+        <h4>Let Us Help You</h4>
+        <a href="#">Your account</a>
+        <a href="#">Returns Centre</a>
+        <a href="#">Help</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="logo">amazon<span>.com</span></div>
+      <p>&copy; 2026 Clone Project. Built with HTML and internal CSS for learning purposes.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

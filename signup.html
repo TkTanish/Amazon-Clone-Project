@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Create Account (Clone)</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      color: #111;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a { color: #0066c0; text-decoration: none; }
+    a:hover { color: #c45500; text-decoration: underline; }
+
+    /* Logo */
+    .logo-wrap {
+      text-align: center;
+      padding: 22px 0 16px;
+    }
+
+    .logo {
+      display: inline-block;
+      font-size: 34px;
+      font-weight: bold;
+      color: #000;
+      letter-spacing: -1px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .logo::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 10px;
+      bottom: 2px;
+      height: 8px;
+      border-bottom: 3px solid #febd69;
+      border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    }
+
+    /* Main sign-up box */
+    .box {
+      width: 350px;
+      margin: 0 auto;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 22px 26px 26px;
+    }
+
+    .box h1 {
+      font-size: 28px;
+      font-weight: normal;
+      margin-bottom: 16px;
+    }
+
+    .box label {
+      display: block;
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .box input {
+      width: 100%;
+      height: 31px;
+      border: 1px solid #a6a6a6;
+      border-radius: 3px;
+      padding: 0 7px;
+      font-size: 13px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+      margin-bottom: 14px;
+    }
+
+    .box input:focus {
+      outline: none;
+      border-color: #e77600;
+      box-shadow: 0 0 0 3px rgba(228, 121, 17, 0.5);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #555;
+      margin: -8px 0 14px;
+    }
+
+    /* Yellow "Continue" button */
+    .btn-yellow {
+      display: block;
+      width: 100%;
+      height: 31px;
+      line-height: 29px;
+      text-align: center;
+      border: 1px solid #fcd200;
+      border-radius: 3px;
+      background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+      color: #111;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-yellow:hover {
+      background: linear-gradient(to bottom, #f5d78e, #eeb933);
+      text-decoration: none;
+      color: #111;
+    }
+
+    .terms {
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 16px;
+    }
+
+    .signin-line {
+      font-size: 13px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e7e7e7;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: auto;
+      border-top: 1px solid #ddd;
+      padding: 24px 0 0;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .copyright {
+      font-size: 11px;
+      color: #555;
+      padding: 10px 0 20px;
+    }
+
+    @media (max-width: 420px) {
+      .box {
+        width: 90%;
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo-wrap">
+    <a href="amazon-clone.html" class="logo">amazon<span>.in</span></a>
+  </div>
+
+  <main class="box">
+    <h1>Create account</h1>
+
+    <form action="#" onsubmit="return false;">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name">
+
+      <label for="mobile">Mobile number or email</label>
+      <input type="text" id="mobile" name="mobile">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password">
+      <p class="hint">Passwords must be at least 6 characters.</p>
+
+      <label for="repassword">Re-enter password</label>
+      <input type="password" id="repassword" name="repassword">
+
+      <a href="#" class="btn-yellow">Continue</a>
+    </form>
+
+    <p class="terms">
+      By creating an account, you agree to Amazon's
+      <a href="#">Conditions of Use</a> and <a href="#">Privacy Notice</a>.
+    </p>
+
+    <p class="signin-line">
+      Already have an account? <a href="signin.html">Sign in &rsaquo;</a>
+    </p>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#">Conditions of Use</a>
+      <a href="#">Privacy Notice</a>
+      <a href="#">Help</a>
+    </div>
+    <p class="copyright">&copy; 2026 Clone Project. Learning copy, not affiliated with Amazon.</p>
+  </footer>
+
+</body>
+</html>
